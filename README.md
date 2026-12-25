@@ -155,7 +155,7 @@ The retrived data is presented here and compared with weather forecast from DMI.
     <img src="images/plotly_aarhus_06070_16.10.2026.png" width="100%" alt="ETL-data">
 </p>
 
-### DMI meteorological observations (Aarhus Kommune)
+### [DMI meteorological observations (Aarhus Kommune)](https://www.dmi.dk/lokationarkiv/show/DK/2624652/Aarhus/#arkiv)
 <p align="center">
     <img src="images/dmi_aarhus_16.10.2026.png" width="100%" alt="DMI-data">
 </p>
