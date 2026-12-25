@@ -1,0 +1,6 @@
+.obsidian/
+.vscode/
+data/
+.venv/
+logs/
+notes/

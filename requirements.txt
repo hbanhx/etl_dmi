@@ -1,0 +1,6 @@
+pandas
+openpyxl 
+psycopg[binary] 
+pyyaml 
+requests
+tenacity
