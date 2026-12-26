@@ -1,9 +1,8 @@
 # import logging
 import psycopg
 from database.connection import connection_string
-import pandas as pd
 from pathlib import Path
-import yaml
+
 
 
 """

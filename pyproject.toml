@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dmi-etl"
+version = "0.1.0"
+description = "ETL pipeline: DMI Open Data (meteorological observations) to PostgreSQL"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31",
+    "tenacity>=8.2",
+    "pandas>=2.2",
+    "psycopg[binary]>=3.1",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+plot = ["plotly>=5.18"]
+dev = ["coverage>=7.4", "ruff>=0.5"]
+
+# The modules live directly in src/ (extract, transform, load, database, visualization, main.py)
+# and are imported as "extract.extract", "load.load" and so on.
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["main"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["extract*", "transform*", "load*", "database*", "visualization*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+exclude = [".git", ".venv", "__pycache__", "build", "dist", "*.egg-info"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]   # pyflakes + the most important pycodestyle rules
+
+[tool.coverage.run]
+source = ["src"]
+
+[tool.coverage.report]
+fail_under = 95
+show_missing = true
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+]

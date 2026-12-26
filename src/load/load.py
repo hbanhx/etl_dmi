@@ -1,13 +1,11 @@
 import logging
 from pathlib import Path
 import psycopg
-import yaml
 from database.connection import connection_string
 
 
 BASE_DIR = Path(__file__).parent
 DATA_DIR = BASE_DIR.parent / "database"
-CONFIG_PATH = DATA_DIR / "config.yaml"
 
 
 def load_db(cleaned_dfs):

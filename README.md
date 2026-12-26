@@ -160,3 +160,27 @@ The retrived data is presented here and compared with weather forecast from DMI.
     <img src="images/dmi_aarhus_16.10.2026.png" width="100%" alt="DMI-data">
 </p>
 
+
+
+# Quick start
+
+git clone <repo> && cd dmi
+
+# A) Docker only (nothing else to install)
+docker compose up -d db
+docker compose run --rm setup        # create the schema
+docker compose run --rm etl          # one ETL run
+
+# B) Python on your computer
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -e ".[dev]"
+copy src\database\config.example.yaml src\database\config.yaml
+docker compose up -d db              # or your own PostgreSQL
+cd src
+python -m database.setup_database
+python -m main
+cd ..
+python -m unittest discover -v
+coverage run -m unittest discover
+coverage report

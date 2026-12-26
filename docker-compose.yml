@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:16
+    container_name: postgres_dmi
+    environment:
+      POSTGRES_DB: dmi_db
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-1234}
+    ports:
+      - "5433:5432"          # so Power BI / pgAdmin on your computer can connect to localhost:5433
+    volumes:
+      - dmi_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d dmi_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  setup:                      # creates the schema (safe to run again)
+    build: .
+    profiles: ["jobs"]
+    command: python -m database.setup_database
+    volumes:
+      - ./config.docker.yaml:/app/src/database/config.yaml:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+  etl:                        # one ETL run (the last 3 hours)
+    build: .
+    profiles: ["jobs"]
+    command: python -m main
+    volumes:
+      - ./config.docker.yaml:/app/src/database/config.yaml:ro
+      - ./logs:/app/src/logs
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  dmi_pgdata:

@@ -1,0 +1,6 @@
+db_config:
+  name: dmi_db
+  user: postgres
+  password: "change_me"
+  host: localhost
+  port: 5433

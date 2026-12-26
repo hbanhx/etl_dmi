@@ -4,3 +4,12 @@ data/
 .venv/
 logs/
 notes/
+
+.venv/
+__pycache__/
+logs/
+src/database/config.yaml
+.env
+*.egg-info/
+.coverage
+dump.ps1
